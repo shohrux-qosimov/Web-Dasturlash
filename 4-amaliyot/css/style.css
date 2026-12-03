@@ -1,0 +1,574 @@
+/* ==========================================================
+   Mehr Boshpana — 4-amaliy ish (to'liq uslublar fayli)
+   Palitra: white, #23403a, #8a4b2a, #f3ead9
+   ========================================================== */
+
+/* Blok modeli: hamma elementga */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Ranglar (CSS o'zgaruvchilari) */
+:root {
+  --asosiy: #23403a;                    /* to'q yashil — matn */
+  --aksent: #8a4b2a;                    /* jigarrang — havolalar */
+  --fon: #f3ead9;                       /* och qum rang — sahifa foni */
+  --yuza: white;                        /* kartalar, forma maydonlari foni */
+  --sarlavha-fon: #23403a;              /* header, footer, tugma foni */
+  --chiziq: rgba(35, 64, 58, 0.35);     /* ramka rangi */
+  --ochiq: #f3ead9;                     /* to'q fondagi havola hover rangi */
+}
+
+/* Yashirin elementlar (hidden atributi) har doim yashirin bo'lsin */
+[hidden] {
+  display: none !important;
+}
+
+/* Umumiy */
+body {
+  margin: 0;
+  background-color: var(--fon);
+  color: var(--asosiy);
+  font-family: 'Source Sans 3', Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* Konteyner: markazda, yon bo'shliq bilan */
+.konteyner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Sarlavha qismi (qotib turadi) */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--sarlavha-fon);
+  color: white;
+}
+
+/* Sarlavha ichi va navigatsiya: Flexbox */
+.sarlavha-ichi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Sarlavhalar */
+h1 {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  color: white;
+}
+
+h2, h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--asosiy);
+}
+
+h2 { font-size: 30px; margin: 40px 0 16px; }
+
+h3 {
+  font-size: 22px;
+  font-style: italic;
+  margin: 0 0 8px;
+}
+
+/* Matn belgilari */
+p { font-size: 18px; }
+
+strong { font-weight: 600; }
+
+em { font-style: italic; }
+
+mark {
+  background-color: rgba(138, 75, 42, 0.25);
+  color: var(--asosiy);
+}
+
+blockquote {
+  margin: 16px 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--aksent);
+}
+
+abbr {
+  text-decoration: underline dotted;
+  letter-spacing: 1px;
+}
+
+/* Class: izohlar */
+.izoh {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--asosiy);
+  opacity: 0.75;
+}
+
+/* Id: aloqa bo'limi */
+#aloqa {
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Shior: Flexbox bilan gorizontal va vertikal markazlash */
+.markaz {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.shior {
+  min-height: 140px;
+  padding: 16px 24px;
+  background-color: var(--yuza);
+  border-radius: 12px;
+}
+
+.shior p { margin: 0; }
+
+/* Havolalar */
+a {
+  color: var(--aksent);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--asosiy);
+  text-decoration: none;
+}
+
+a:visited {
+  color: rgba(138, 75, 42, 0.7);
+}
+
+nav a {
+  color: white;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--ochiq);
+  text-decoration: underline;
+}
+
+nav a:visited {
+  color: white;
+}
+
+/* Kartalar */
+.karta {
+  position: relative;               /* belgi shu kartaga nisbatan joylashadi */
+  margin: 0 0 16px;
+  padding: 20px 24px;
+  background-color: var(--yuza);
+  border: 1px solid var(--chiziq);
+  border-radius: 12px;
+}
+
+.karta:hover {
+  border-color: var(--aksent);
+}
+
+.karta p:last-child { margin-bottom: 0; }
+
+/* Kartalar qatori: ekran torayganda keyingi qatorga tushadi */
+.kartalar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.kartalar .karta {
+  flex: 1 1 280px;
+  margin: 0;
+}
+
+/* Kartadagi belgi: «Yangi», «Muhim», «Band» */
+.belgi {
+  position: absolute;
+  top: -10px;
+  right: 16px;
+  padding: 2px 12px;
+  background-color: var(--aksent);
+  border-radius: 12px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.yon-blok {
+  margin-top: 16px;
+}
+
+dt { font-weight: 700; }
+
+dd {
+  margin-left: 0;
+  font-style: italic;
+}
+
+/* Rasmlar (figure) */
+.rasmlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.rasmlar figure {
+  flex: 1 1 280px;
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* Jadval */
+.jadval-orami {
+  overflow-x: auto;                 /* telefonda jadval sig'masa, surib ko'riladi */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--yuza);
+}
+
+caption {
+  padding: 8px;
+  font-style: italic;
+  text-align: left;
+}
+
+th, td {
+  padding: 10px 14px;
+  border: 1px solid var(--chiziq);
+  text-align: left;
+}
+
+thead th {
+  background-color: var(--sarlavha-fon);
+  color: white;
+}
+
+/* Forma: label va maydonlar ustun bo'ylab */
+.maydon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+}
+
+label, legend {
+  font-weight: 600;
+}
+
+input, select, textarea {
+  padding: 10px 12px;
+  background-color: var(--yuza);
+  border: 1px solid var(--chiziq);
+  border-radius: 8px;
+  color: var(--asosiy);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--aksent);
+}
+
+.radio-qator,
+.belgi-qator {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 0 16px;
+}
+
+.radio-qator { margin-bottom: 0; }
+
+/* Tugma */
+button {
+  padding: 12px 24px;
+  background-color: var(--sarlavha-fon);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--aksent);
+}
+
+/* Xarita */
+.xarita {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: none;
+  border-radius: 12px;
+}
+
+/* «Yuqoriga» tugmasi: ekranda qotib turadi */
+.yuqoriga {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background-color: var(--aksent);
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.yuqoriga:hover {
+  background-color: var(--sarlavha-fon);
+  color: white;
+}
+
+.yuqoriga:visited {
+  color: white;
+}
+
+/* Sahifa oxiri: ikki ustunli footer */
+footer {
+  margin-top: 48px;
+  padding: 24px 0;
+  background-color: var(--sarlavha-fon);
+  color: white;
+  font-size: 14px;
+}
+
+.footer-ichi {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+footer p {
+  margin: 0 0 4px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+footer a,
+footer a:visited {
+  color: white;
+}
+
+footer a:hover {
+  color: var(--ochiq);
+}
+
+/* ==========================================================
+   4-amaliy ish: yangi qismlar
+   ========================================================== */
+
+/* Tungi rejim: faqat o'zgaruvchilar almashadi */
+body.tungi {
+  --asosiy: #f3ead9;
+  --aksent: #bf703f;
+  --fon: #14201d;
+  --yuza: #1d2f2a;
+  --sarlavha-fon: #0f1a17;
+  --chiziq: rgba(243, 234, 217, 0.35);
+}
+
+/* Sarlavhadagi boshqaruv: sevimlilar hisobi va tema tugmasi */
+.boshqaruv {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sevimli-hisob {
+  color: white;
+  font-weight: 600;
+}
+
+.boshqaruv button {
+  padding: 6px 12px;
+  background-color: transparent;
+  border: 1px solid white;
+  font-size: 14px;
+}
+
+.boshqaruv button:hover {
+  background-color: var(--aksent);
+}
+
+/* Katalog: qidiruv va filtrlar */
+.filtr-qator {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin: 0 0 16px;
+}
+
+.filtr-qator .maydon {
+  flex: 1 1 200px;
+  margin: 0;
+}
+
+/* Statistika */
+.statistika .karta {
+  text-align: center;
+}
+
+.raqam {
+  display: block;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* Katalog kartalari */
+.karta img {
+  width: 100%;
+  height: 180px;
+  margin: 0 0 12px;
+  object-fit: cover;
+}
+
+.teglar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.teg {
+  padding: 2px 10px;
+  border: 1px solid var(--chiziq);
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.tugmalar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tugmalar .faol {
+  background-color: var(--aksent);
+}
+
+.bosh-xabar {
+  font-style: italic;
+  text-align: center;
+}
+
+/* Modal oyna */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background-color: rgba(35, 64, 58, 0.75);
+}
+
+.modal-oyna {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  background-color: var(--yuza);
+  border-radius: 12px;
+}
+
+.modal-oyna h2 {
+  margin: 0 0 12px;
+  padding-right: 40px;
+}
+
+.modal-oyna img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.yopish {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 0 12px;
+  font-size: 28px;
+  line-height: 1.4;
+}
+
+/* Forma xatolari va muvaffaqiyat xabari */
+.xato {
+  margin: 0;
+  color: var(--aksent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.noto-gri {
+  border-color: var(--aksent);
+  outline: 1px solid var(--aksent);
+}
+
+.muvaffaqiyat {
+  margin: 0 0 16px;
+  padding: 16px 24px;
+  background-color: var(--yuza);
+  border: 1px solid var(--aksent);
+  border-radius: 12px;
+  font-weight: 600;
+}
