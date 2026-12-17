@@ -1,6 +1,6 @@
 # 6-amaliy ish — Mehr Boshpana: MySQL, API va internetga chiqarish
 
-**Jonli sayt (frontend):** https://github.com/shohrux-qosimov/Web-Dasturlash
+**Jonli sayt (frontend):** https://shohrux-qosimov.github.io/Web-Dasturlash/6-amaliyot/frontend
 
 ## Baza tuzilmasi
 ```
