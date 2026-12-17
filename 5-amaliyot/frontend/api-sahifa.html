@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mehr Boshpana: hayvonlar bilan sayr uchun shahar bo'yicha joriy ob-havo (Open-Meteo API).">
+  <title>Sayr ob-havosi — Mehr Boshpana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header id="yuqori">
+    <div class="konteyner sarlavha-ichi">
+      <h1>Sayr ob-havosi</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Bosh sahifa</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="api-sahifa.html">Ob-havo (API)</a></li>
+          <li><a href="batafsil.html">Asrab olish tartibi</a></li>
+          <li><a href="aloqa.html">Ariza berish</a></li>
+        </ul>
+      </nav>
+      <div class="boshqaruv">
+        <span class="sevimli-hisob" title="Sevimlilar soni">&hearts; <span id="sevimli-soni">0</span></span>
+        <button type="button" id="tema-tugma">Tungi rejim</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="konteyner">
+    <section>
+      <h2>Bugun sayr qilsak bo'ladimi?</h2>
+      <p>
+        Shahar nomini kiriting (masalan, <em>Urgench</em> yoki <em>Tashkent</em>), joriy ob-havo
+        <abbr title="Ochiq ma'lumotlar manbasi, kalit talab qilmaydi">Open-Meteo</abbr>
+        xizmatidan olinadi.
+      </p>
+
+      <article class="karta">
+        <form id="obhavo-forma" novalidate>
+          <div class="maydon">
+            <label for="shahar">Shahar nomi</label>
+            <input type="text" id="shahar" name="shahar" placeholder="Urgench">
+          </div>
+          <button type="submit" id="qidir-tugma">Ob-havoni ko'rish</button>
+        </form>
+      </article>
+
+      <p class="holat" id="api-holat" role="status"></p>
+
+      <!-- Natija kartalari shu yerga JS orqali chiqariladi -->
+      <div class="kartalar statistika" id="natija"></div>
+    </section>
+  </main>
+
+  <a class="yuqoriga" href="#yuqori">Yuqoriga</a>
+
+  <footer>
+    <div class="konteyner footer-ichi">
+      <div>
+        <p>&copy; 2026 Mehr Boshpana. Barcha huquqlar himoyalangan.</p>
+      </div>
+      <div>
+        <p>Urganch shahri, Xorazm viloyati</p>
+        <p><a href="tel:+998620000000">+998 62 000 00 00</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/ui.js"></script>
+  <script src="js/tashqi-api.js"></script>
+</body>
+</html>

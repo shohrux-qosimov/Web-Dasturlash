@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mehr Boshpana hayvonlari katalogi: qidiruv, filtr, saralash, yangi hayvon qo'shish.">
+  <title>Hayvonlar katalogi — Mehr Boshpana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header id="yuqori">
+    <div class="konteyner sarlavha-ichi">
+      <h1>Hayvonlar katalogi</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Bosh sahifa</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="api-sahifa.html">Ob-havo (API)</a></li>
+          <li><a href="batafsil.html">Asrab olish tartibi</a></li>
+          <li><a href="aloqa.html">Ariza berish</a></li>
+        </ul>
+      </nav>
+      <div class="boshqaruv">
+        <span class="sevimli-hisob" title="Sevimlilar soni">&hearts; <span id="sevimli-soni">0</span></span>
+        <button type="button" id="tema-tugma">Tungi rejim</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="konteyner">
+
+    <section>
+      <h2>Statistika</h2>
+      <div class="kartalar statistika">
+        <article class="karta"><span class="raqam" id="jami">0</span><p>Jami hayvonlar</p></article>
+        <article class="karta"><span class="raqam" id="tayyor">0</span><p>Asrab olishga tayyor</p></article>
+        <article class="karta"><span class="raqam" id="ortacha-yosh">0</span><p>O'rtacha yosh (oy)</p></article>
+        <article class="karta"><span class="raqam" id="eng-katta">—</span><p>Eng katta yoshli hayvon</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Hayvonlar ro'yxati</h2>
+      <div class="filtr-qator">
+        <div class="maydon">
+          <label for="qidiruv">Ism bo'yicha qidirish</label>
+          <input type="search" id="qidiruv" placeholder="Masalan: Mosh">
+        </div>
+        <div class="maydon">
+          <label for="kategoriya">Turi</label>
+          <select id="kategoriya">
+            <option value="hammasi">Hammasi</option>
+            <option value="mushuk">Mushuklar</option>
+            <option value="it">Itlar</option>
+            <option value="quyon">Quyonlar</option>
+            <option value="tutiqush">Tutiqushlar</option>
+            <option value="toshbaqa">Toshbaqalar</option>
+          </select>
+        </div>
+        <div class="maydon">
+          <label for="saralash">Saralash</label>
+          <select id="saralash">
+            <option value="standart">Standart</option>
+            <option value="yosh-osish">Yosh: kichigidan kattasiga</option>
+            <option value="yosh-kamayish">Yosh: kattasidan kichigiga</option>
+            <option value="nom">Ism: alifbo tartibida</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Yuklanish va server xatosi xabari -->
+      <p class="holat" id="holat" role="status"></p>
+      <button type="button" id="qayta-urinish" hidden>Qayta urinish</button>
+
+      <p>Ko'rsatilmoqda: <strong id="soni">0</strong> ta hayvon</p>
+      <p class="bosh-xabar" id="bosh-xabar" hidden>Hech narsa topilmadi</p>
+
+      <div class="kartalar" id="konteyner"></div>
+    </section>
+
+    <!-- Yangi hayvon qo'shish: POST so'rov -->
+    <section>
+      <h2>Yangi hayvon qo'shish</h2>
+      <article class="karta">
+        <form id="yangi-forma" novalidate>
+          <div class="filtr-qator">
+            <div class="maydon">
+              <label for="y-nomi">Ismi</label>
+              <input type="text" id="y-nomi" name="nomi">
+            </div>
+            <div class="maydon">
+              <label for="y-kategoriya">Turi</label>
+              <select id="y-kategoriya" name="kategoriya">
+                <option value="mushuk">Mushuk</option>
+                <option value="it">It</option>
+                <option value="quyon">Quyon</option>
+                <option value="tutiqush">Tutiqush</option>
+                <option value="toshbaqa">Toshbaqa</option>
+              </select>
+            </div>
+            <div class="maydon">
+              <label for="y-yosh">Yoshi (oylarda)</label>
+              <input type="number" id="y-yosh" name="yosh" min="0">
+            </div>
+          </div>
+          <div class="maydon">
+            <label for="y-teglar">Teglar (vergul bilan ajrating)</label>
+            <input type="text" id="y-teglar" name="teglar" placeholder="emlangan, tinch">
+          </div>
+          <div class="maydon">
+            <label for="y-tavsif">Tavsif</label>
+            <textarea id="y-tavsif" name="tavsif" rows="3"></textarea>
+          </div>
+          <div class="belgi-qator">
+            <input type="checkbox" id="y-mavjud" name="mavjud" checked>
+            <label for="y-mavjud">Asrab olishga tayyor</label>
+          </div>
+          <button type="submit">Qo'shish</button>
+          <p class="holat" id="forma-holat" role="status"></p>
+        </form>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Modal oyna -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-oyna" role="dialog" aria-modal="true" aria-labelledby="modal-sarlavha">
+      <button type="button" class="yopish" id="modal-yopish" aria-label="Yopish">&times;</button>
+      <h2 id="modal-sarlavha">Hayvon</h2>
+      <img id="modal-rasm" src="data:," alt="">
+      <p id="modal-tavsif"></p>
+      <ul id="modal-malumot"></ul>
+    </div>
+  </div>
+
+  <a class="yuqoriga" href="#yuqori">Yuqoriga</a>
+
+  <footer>
+    <div class="konteyner footer-ichi">
+      <div>
+        <p>&copy; 2026 Mehr Boshpana. Barcha huquqlar himoyalangan.</p>
+      </div>
+      <div>
+        <p>Urganch shahri, Xorazm viloyati</p>
+        <p><a href="tel:+998620000000">+998 62 000 00 00</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tartib: sozlama, umumiy funksiyalar, katalog -->
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/katalog.js"></script>
+</body>
+</html>
